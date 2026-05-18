@@ -65,7 +65,11 @@ export function Header({ settings, navigation }: { settings: any; navigation: an
       >
         <div className="container mx-auto h-full flex items-center justify-between px-4 gap-6">
           {/* Logo */}
-          <Link href="/" className="flex items-center h-full group shrink-0 py-2">
+          <Link
+            href="/"
+            aria-label={`${settings?.siteName || "Sed Emlak"} Ana Sayfa`}
+            className="flex items-center h-full group shrink-0 py-2"
+          >
             <div
               className="relative"
               style={{ height: "4.5rem", minWidth: "120px", maxWidth: "340px", width: "auto" }}
@@ -133,7 +137,12 @@ export function Header({ settings, navigation }: { settings: any; navigation: an
             >
               {/* Drawer header */}
               <div className="flex items-center justify-between px-6 border-b border-border/40" style={{ height: "var(--header-height)" }}>
-                <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center">
+                <Link
+                  href="/"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label={`${settings?.siteName || "Sed Emlak"} Ana Sayfa`}
+                  className="flex items-center"
+                >
                   <div className="relative" style={{ height: "2.5rem", minWidth: "80px", maxWidth: "160px" }}>
                     {settings?.logo ? (
                       <SanityImage
@@ -249,7 +258,12 @@ function DesktopNavItem({ item, active }: { item: NavItem; active: boolean }) {
 
   return (
     <div className="relative" onMouseEnter={open} onMouseLeave={close}>
-      <button className={linkCls}>
+      <button
+        className={linkCls}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-label={`${item.label} alt menüsü`}
+      >
         {item.label}
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
@@ -331,6 +345,8 @@ function MobileNavItem({
         {hasSubLinks && (
           <button
             onClick={() => setSubOpen((v) => !v)}
+            aria-expanded={subOpen}
+            aria-label={`${item.label} alt menüsünü ${subOpen ? 'kapat' : 'aç'}`}
             className={cn(
               "flex items-center justify-center gap-1 mt-1 text-sm font-medium transition-colors",
               subOpen ? "text-primary" : "text-foreground/40 hover:text-foreground"

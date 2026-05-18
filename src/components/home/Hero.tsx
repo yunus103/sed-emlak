@@ -97,6 +97,7 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
                 <button
                   key={t}
                   onClick={() => setTip(t)}
+                  aria-label={t === "satilik" ? "Satılık İlanları Filtrele" : "Kiralık İlanları Filtrele"}
                   className={`px-8 py-2.5 text-sm font-semibold rounded-full transition-all cursor-pointer ${
                     tip === t
                       ? "bg-white text-black shadow-md"
@@ -119,7 +120,10 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
                   <RiHome4Line size={12} /> Mülk Türü
                 </span>
                 <Select value={tur} onValueChange={(val) => setTur(val || "")}>
-                  <SelectTrigger className="w-full border-0 p-0 h-auto font-medium text-sm shadow-none focus:ring-0 bg-transparent gap-1 cursor-pointer">
+                  <SelectTrigger
+                    aria-label="Mülk türünü filtrele"
+                    className="w-full border-0 p-0 h-auto font-medium text-sm shadow-none focus:ring-0 bg-transparent gap-1 cursor-pointer"
+                  >
                     <SelectValue placeholder="Tüm Türler" />
                   </SelectTrigger>
                   <SelectContent alignItemWithTrigger={false} className="rounded-xl border-border/50 shadow-xl">
@@ -139,7 +143,10 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
                   <RiMapPin2Line size={12} /> İlçe / Bölge
                 </span>
                 <Select value={ilce} onValueChange={(val) => setIlce(val || "")}>
-                  <SelectTrigger className="w-full border-0 p-0 h-auto font-medium text-sm shadow-none focus:ring-0 bg-transparent gap-1 cursor-pointer">
+                  <SelectTrigger
+                    aria-label="İlçe veya bölgeyi filtrele"
+                    className="w-full border-0 p-0 h-auto font-medium text-sm shadow-none focus:ring-0 bg-transparent gap-1 cursor-pointer"
+                  >
                     <span className={ilce && ilce !== "all" ? "text-foreground" : "text-muted-foreground"}>
                       {ilce && ilce !== "all" 
                         ? regions.find(r => r.slug === ilce)?.title || ilce 
@@ -160,6 +167,7 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
               {/* Ara button */}
               <button
                 onClick={handleSearch}
+                aria-label="İlanları ara"
                 className="flex items-center justify-center gap-2 bg-primary text-primary-foreground font-bold text-base px-8 py-2.5 rounded-xl hover:opacity-90 active:scale-95 transition-all shrink-0 mt-2 sm:mt-0 cursor-pointer"
               >
                 <RiSearchLine size={20} />
@@ -174,6 +182,7 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
               <button
                 key={idx}
                 onClick={() => handleQuickFilter(filter)}
+                aria-label={`Hızlı filtre: ${filter.label}`}
                 className="text-xs text-white/80 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full px-4 py-1.5 cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 {filter.label}
