@@ -12,8 +12,18 @@ export function formatDate(dateString: string, locale = "tr-TR"): string {
 }
 
 export function getSiteUrl(): string {
-  const url = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  return url.replace(/\/$/, "");
+  let url = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  url = url.trim().replace(/\/$/, "");
+
+  if (!/^https?:\/\//i.test(url)) {
+    if (url.startsWith("localhost") || url.startsWith("127.0.0.1")) {
+      url = `http://${url}`;
+    } else {
+      url = `https://${url}`;
+    }
+  }
+
+  return url;
 }
 export function formatPrice(price: number): string {
   if (price === 0 || !price) return "Fiyat Sorun";
