@@ -168,15 +168,15 @@ export function Header({ settings, navigation }: { settings: any; navigation: an
                 </button>
               </div>
 
-              {/* Nav Links — Centered Content */}
-              <nav className="flex-1 overflow-y-auto flex flex-col items-center justify-center py-10 px-6 space-y-2">
+              {/* Nav Links — Left Aligned, Vertically Centered */}
+              <nav className="flex-1 overflow-y-auto flex flex-col items-start justify-center py-6 px-8 space-y-3 w-full max-w-xs mx-auto">
                 {links.map((item, i) => (
                   <motion.div
                     key={i}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 + i * 0.05, duration: 0.3 }}
-                    className="w-full max-w-xs"
+                    transition={{ delay: 0.05 + i * 0.03, duration: 0.25 }}
+                    className="w-full"
                   >
                     <MobileNavItem
                       item={item}
@@ -328,15 +328,15 @@ function MobileNavItem({
   const hasSubLinks = !!item.subLinks?.length;
 
   return (
-    <div className="mb-2">
-      <div className="flex flex-col items-center justify-center">
+    <div className="w-full">
+      <div className="flex items-center justify-between w-full py-3">
         <Link
           href={resolveHref(item)}
           onClick={!hasSubLinks ? onClose : undefined}
           className={cn(
-            "w-full text-center py-4 text-2xl font-semibold transition-all duration-300",
+            "text-xl font-semibold transition-all duration-300 text-left",
             isActive
-              ? "text-primary scale-110"
+              ? "text-primary"
               : "text-foreground/80 hover:text-primary"
           )}
         >
@@ -347,17 +347,13 @@ function MobileNavItem({
             onClick={() => setSubOpen((v) => !v)}
             aria-expanded={subOpen}
             aria-label={`${item.label} alt menüsünü ${subOpen ? 'kapat' : 'aç'}`}
-            className={cn(
-              "flex items-center justify-center gap-1 mt-1 text-sm font-medium transition-colors",
-              subOpen ? "text-primary" : "text-foreground/40 hover:text-foreground"
-            )}
+            className="flex items-center justify-center w-9 h-9 rounded-lg hover:bg-muted transition-colors text-foreground/50 hover:text-foreground"
           >
-            {subOpen ? "Kapat" : "Alt Linkler"}
             <motion.span
               animate={{ rotate: subOpen ? 180 : 0 }}
               transition={{ duration: 0.2 }}
             >
-              <RiArrowDownSLine size={16} />
+              <RiArrowDownSLine size={22} />
             </motion.span>
           </button>
         )}
@@ -372,16 +368,16 @@ function MobileNavItem({
             transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <div className="flex flex-col items-center pt-4 pb-4 gap-4">
+            <div className="flex flex-col items-start pl-4 border-l border-border/60 mt-1 gap-3 pb-3">
               {item.subLinks!.map((sub, j) => (
                 <Link
                   key={j}
                   href={resolveHref(sub)}
                   onClick={onClose}
                   className={cn(
-                    "text-lg transition-colors",
+                    "text-[16px] font-medium transition-colors text-left py-1.5 w-full",
                     pathname === resolveHref(sub)
-                      ? "text-primary font-bold"
+                      ? "text-primary font-semibold"
                       : "text-foreground/60 hover:text-primary"
                   )}
                 >

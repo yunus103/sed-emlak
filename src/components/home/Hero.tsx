@@ -48,11 +48,11 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
 
   return (
     <section
-      className="relative flex items-center justify-center overflow-hidden py-20"
+      className="relative flex items-center justify-center overflow-hidden py-12 sm:py-20"
       style={{
-        marginTop: "calc(-1 * var(--header-height))",
-        height: "calc(100svh + var(--header-height))",
-        minHeight: 700,
+        marginTop: "var(--hero-mt)",
+        height: "var(--hero-height)",
+        minHeight: "var(--hero-min-height)",
       }}
     >
       {/* Background */}
@@ -88,7 +88,7 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
           İstanbul&apos;un Güvenilir Emlak Danışmanı
         </p>
         <h1 
-          className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-bold mb-5 max-w-4xl leading-tight whitespace-pre-line"
+          className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-bold mb-4 sm:mb-5 max-w-4xl leading-tight whitespace-pre-line"
           style={{ 
             textShadow: '0 4px 20px rgba(0,0,0,0.6), 0 0 40px rgba(0,0,0,0.3)' 
           }}
@@ -96,7 +96,7 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
           {data?.heroTitle || "Hayalinizdeki Evi Keşfedin"}
         </h1>
         <p 
-          className="text-white/95 text-base md:text-lg mb-10 max-w-lg leading-relaxed font-medium"
+          className="text-white/95 text-sm sm:text-base md:text-lg mb-6 sm:mb-10 max-w-lg leading-relaxed font-medium"
           style={{ textShadow: '0 2px 15px rgba(0,0,0,0.9)' }}
         >
           {data?.heroSubtitle ||
@@ -113,7 +113,7 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
                   key={t}
                   onClick={() => setTip(t)}
                   aria-label={t === "satilik" ? "Satılık İlanları Filtrele" : "Kiralık İlanları Filtrele"}
-                  className={`px-8 py-2.5 text-sm font-semibold rounded-full transition-all cursor-pointer ${
+                  className={`px-6 sm:px-8 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-all cursor-pointer ${
                     tip === t
                       ? "bg-white text-black shadow-md"
                       : "text-white hover:text-white/80"
@@ -192,7 +192,7 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
           </div>
 
           {/* Quick suggestion chips */}
-          <div className="flex flex-wrap gap-2 justify-center mt-6">
+          <div className="flex flex-wrap gap-2 justify-center mt-4 sm:mt-6">
             {quickFilters.map((filter: any, idx: number) => (
               <button
                 key={idx}

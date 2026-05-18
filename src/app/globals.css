@@ -49,6 +49,9 @@
 
 :root {
   --header-height: 5.5rem; /* 88px — Header bileşeniyle eşleşmeli */
+  --hero-mt: 0px;
+  --hero-height: calc(100svh - var(--header-height));
+  --hero-min-height: 580px;
   --background: oklch(0.99 0 0);
   --foreground: oklch(0.15 0 0);
   --card: oklch(1 0 0);
@@ -81,6 +84,14 @@
   --sidebar-accent-foreground: oklch(0.2 0 0);
   --sidebar-border: oklch(0.92 0 0);
   --sidebar-ring: oklch(0.7 0 0);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --hero-mt: calc(-1 * var(--header-height));
+    --hero-height: calc(100svh + var(--header-height));
+    --hero-min-height: 700px;
+  }
 }
 
 @layer base {
