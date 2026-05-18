@@ -66,6 +66,22 @@ const nextConfig: NextConfig = {
         destination: "/hakkimizda",
         permanent: true,
       },
+      // 6. İlçe, Teklif Tipi ve Tag Yönlendirmeleri
+      {
+        source: "/ilce/:slug*",
+        destination: "/bolgeler/:slug*",
+        permanent: true,
+      },
+      {
+        source: "/offer-type/:slug*",
+        destination: "/ilanlar",
+        permanent: true,
+      },
+      {
+        source: "/tag/:slug*",
+        destination: "/blog",
+        permanent: true,
+      },
     ];
   },
 };
