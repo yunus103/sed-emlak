@@ -3,8 +3,7 @@ import { getClient } from "@/sanity/lib/client";
 import { aboutPageQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, aboutPageJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
-import { urlForImage } from "@/sanity/lib/image";
-import Image from "next/image";
+import { SanityImage } from "@/components/ui/SanityImage";
 import { PageHero } from "@/components/ui/PageHero";
 import { RichText } from "@/components/ui/RichText";
 import { RiFocus3Line, RiEyeLine } from "react-icons/ri";
@@ -23,13 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const data = await getClient().fetch(aboutPageQuery);
 
-  const bgImage = data?.mainImage?.asset
-    ? urlForImage(data.mainImage as any)?.url()
-    : undefined;
-
-  const advisorImg = (data?.advisorImage?.asset
-    ? urlForImage(data.advisorImage as any)?.width(800).height(1000).url()
-    : undefined) || "";
+  const bgImage = data?.mainImage || undefined;
 
   return (
     <main className="flex min-h-screen flex-col w-full bg-background">
@@ -56,12 +49,20 @@ export default async function AboutPage() {
             <div className="w-full lg:w-5/12 relative">
               <div className="absolute -inset-4 bg-primary/5 rounded-[3rem] -rotate-2 z-0" />
               <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl">
-                <Image
-                  src={advisorImg}
-                  alt={data?.advisorName || "Ulaş Koyuncu"}
-                  fill
-                  className="object-cover object-top transition-transform duration-700 hover:scale-105"
-                />
+                {data?.advisorImage ? (
+                  <SanityImage
+                    image={data.advisorImage}
+                    alt={data?.advisorName || "Ulaş Koyuncu"}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 500px"
+                    className="object-cover object-top transition-transform duration-700 hover:scale-105"
+                    priority
+                  />
+                ) : (
+                  <div className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground">
+                    Görsel Yok
+                  </div>
+                )}
               </div>
             </div>
             

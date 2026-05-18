@@ -8,6 +8,7 @@ import {
   RiShowersLine,
   RiRulerLine,
   RiMapPin2Line,
+  RiHome4Line,
 } from "react-icons/ri";
 
 // Swiper imports
@@ -96,12 +97,11 @@ export function ListingCard({ listing, priority = false }: ListingCardProps) {
             ))}
           </Swiper>
         ) : (
-          <Link href={href} className="block w-full h-full">
-            <img
-              src={listing.img || ""}
-              alt={listing.title}
-              className="object-cover w-full h-full"
-            />
+          <Link href={href} className="flex w-full h-full items-center justify-center bg-gradient-to-br from-muted/30 to-muted/80 relative transition-transform duration-700 group-hover:scale-105">
+            <div className="flex flex-col items-center gap-2 text-muted-foreground/60">
+              <RiHome4Line size={44} />
+              <span className="text-[10px] font-bold uppercase tracking-widest">Fotoğraf Yok</span>
+            </div>
           </Link>
         )}
 

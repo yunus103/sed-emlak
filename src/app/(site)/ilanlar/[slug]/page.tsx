@@ -9,7 +9,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { ListingGallery } from "@/components/listings/ListingGallery";
 import { ListingCard } from "@/components/ui/ListingCard";
 import { RichText } from "@/components/ui/RichText";
-import { urlForImage } from "@/sanity/lib/image";
+import { SanityImage } from "@/components/ui/SanityImage";
 import {
   RiHotelBedLine, RiShowersLine, RiRulerLine, RiMapPin2Line,
   RiCheckDoubleLine, RiBuilding4Line, RiFireLine, RiMoneyCnyCircleLine
@@ -81,7 +81,6 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
     title: advisorData?.advisorTitle || "Gayrimenkul Danışmanı",
     phone: settings?.contactInfo?.phone || "+90 532 201 64 64",
     whatsapp: settings?.contactInfo?.whatsappNumber || "+905322016464",
-    image: advisorData?.advisorImage ? urlForImage(advisorData.advisorImage)?.width(400).height(400).url() : "",
     waMessage: `Merhaba, web sitenizdeki "${listing.title}" başlıklı ilanınızla ilgileniyorum. Bilgi alabilir miyim?`
   };
 
@@ -99,7 +98,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
     { label: listing.title },
   ];
 
-  const bgImage = listing.mainImage?.asset ? urlForImage(listing.mainImage as any)?.url() : undefined;
+  const bgImage = listing.mainImage || undefined;
 
   return (
     <main className="flex min-h-screen flex-col w-full bg-background">
@@ -197,8 +196,20 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
             {/* Right Column - Sticky Sidebar */}
             <aside className="w-full lg:w-1/3 lg:sticky lg:top-32 space-y-6">
               <div className="bg-secondary text-secondary-foreground rounded-2xl p-6 md:p-8 shadow-sm text-center">
-                <div className="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-4 border-white/20">
-                  <img src={advisor.image} alt={advisor.name} className="w-full h-full object-cover" />
+                <div className="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-4 border-white/20 relative bg-muted">
+                  {advisorData?.advisorImage ? (
+                    <SanityImage
+                      image={advisorData.advisorImage}
+                      alt={advisor.name}
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-xs font-bold text-muted-foreground">
+                      U.K.
+                    </div>
+                  )}
                 </div>
                 <h3 className="text-xl font-bold mb-1">{advisor.name}</h3>
                 <p className="text-sm opacity-80 mb-6">{advisor.title}</p>

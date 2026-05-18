@@ -72,9 +72,7 @@ export default async function ContactPage() {
   const contact = settings?.contactInfo;
   const socialLinks = settings?.socialLinks || [];
 
-  const bgImage = page?.mainImage?.asset
-    ? urlForImage(page.mainImage as any)?.url()
-    : undefined;
+  const bgImage = page?.mainImage || undefined;
 
   const phone = contact?.phone || "+90 532 000 00 00";
   const phone2 = contact?.phone2;

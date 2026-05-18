@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { RiSearchLine, RiHome4Line, RiMapPin2Line } from "react-icons/ri";
+import { SanityImage } from "@/components/ui/SanityImage";
 import {
   Select,
   SelectContent,
@@ -55,10 +56,24 @@ export function Hero({ data, regions = [] }: { data: any; regions?: any[] }) {
       }}
     >
       {/* Background */}
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${bgImage})` }}
-      />
+      {data?.heroImage ? (
+        <div className="absolute inset-0 z-0 select-none pointer-events-none">
+          <SanityImage
+            image={data.heroImage}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+      ) : (
+        bgImage && (
+          <div
+            className="absolute inset-0 z-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${bgImage})` }}
+          />
+        )
+      )}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/40 via-black/10 to-black/50" />
 
       {/* Content */}

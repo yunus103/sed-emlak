@@ -7,7 +7,6 @@ import { getSiteUrl } from "@/lib/utils";
 import { JsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { SanityImage } from "@/components/ui/SanityImage";
-import Image from "next/image";
 import { RiMapPin2Line } from "react-icons/ri";
 
 export async function generateMetadata(): Promise<Metadata> {

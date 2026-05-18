@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { SanityImage } from "@/components/ui/SanityImage";
 
 const FALLBACK_REGIONS = [
@@ -31,7 +30,6 @@ export function FeaturedRegions({ regions, title, subtitle }: { regions: any[]; 
           {items.map((region, i) => {
             const title = region.title || region.name;
             const href = `/bolgeler/${region.slug?.current || region.slug || title?.toLowerCase()}`;
-            const imgSrc = region.heroImage?.asset?.url || region.img || "";
             return (
               <Link
                 key={i}
@@ -48,13 +46,7 @@ export function FeaturedRegions({ regions, title, subtitle }: { regions: any[]; 
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
-                  <Image
-                    src={region.img || ""}
-                    alt={title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-secondary via-secondary/90 to-primary/80 transition-all duration-700 group-hover:scale-105" />
                 )}
                 {/* Zero-overlay design — No background filters, keeping the image 100% vivid */}
                 

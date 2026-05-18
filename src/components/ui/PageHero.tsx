@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { urlForImage } from "@/sanity/lib/image";
+import { SanityImage } from "@/components/ui/SanityImage";
 
 interface Breadcrumb {
   label: string;
@@ -12,19 +12,12 @@ interface Breadcrumb {
 interface PageHeroProps {
   title: string;
   subtitle?: string;
-  backgroundImage?: any; // Sanity image object
+  backgroundImage?: any; // Sanity image object veya string URL
   breadcrumbs?: Breadcrumb[];
   size?: "default" | "compact";
 }
 
 export function PageHero({ title, subtitle, backgroundImage, breadcrumbs, size = "default" }: PageHeroProps) {
-  // backgroundImage Sanity image objesi veya string URL olabilir
-  const bg = backgroundImage
-    ? (typeof backgroundImage === "string"
-        ? backgroundImage
-        : urlForImage(backgroundImage)?.width(1920).auto("format").url() || "")
-    : "";
-
   const isCompact = size === "compact";
 
   return (
@@ -33,10 +26,25 @@ export function PageHero({ title, subtitle, backgroundImage, breadcrumbs, size =
       isCompact ? "pt-24 pb-10 md:pt-28 md:pb-14 min-h-[28vh]" : "pt-28 pb-14 md:pt-36 md:pb-20 min-h-[34vh]"
     )}>
       {/* Background Image */}
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${bg})` }}
-      />
+      {backgroundImage && (
+        <div className="absolute inset-0 z-0 select-none pointer-events-none">
+          {typeof backgroundImage === "string" ? (
+            <img
+              src={backgroundImage}
+              alt={title}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <SanityImage
+              image={backgroundImage}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          )}
+        </div>
+      )}
       
       {/* Güçlendirilmiş overlay — başlık okunabilirliği */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/75 via-black/65 to-black/80" />

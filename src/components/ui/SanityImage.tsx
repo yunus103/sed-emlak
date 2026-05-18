@@ -10,6 +10,7 @@ type SanityImageProps = {
     hotspot?: { x: number; y: number };
     crop?: { top: number; bottom: number; left: number; right: number };
   };
+  alt?: string;
   width?: number;
   height?: number;
   fill?: boolean;
@@ -42,6 +43,7 @@ type SanityImageProps = {
 
 export function SanityImage({
   image,
+  alt,
   width = 800,
   height = 600,
   fill = false,
@@ -101,7 +103,7 @@ export function SanityImage({
     <Image
       loader={sanityLoader}
       src={image.asset._ref ?? image.asset._id ?? "sanity-image"}
-      alt={image.alt ?? ""}
+      alt={alt ?? image.alt ?? ""}
       width={fill ? undefined : width}
       height={fill ? undefined : height}
       fill={fill}

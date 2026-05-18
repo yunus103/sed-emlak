@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { SanityImage } from "@/components/ui/SanityImage";
 import { buttonVariants } from "@/components/ui/button";
 import { RiCheckboxCircleFill } from "react-icons/ri";
 
@@ -21,15 +21,19 @@ export function AboutSummary({ data }: { data?: any }) {
           <div className="w-full lg:w-[45%] flex-shrink-0 relative">
             {/* Main photo */}
             <div className="relative aspect-[4/5] max-w-sm mx-auto lg:mx-0 rounded-2xl overflow-hidden shadow-2xl">
-              <Image
-                src={
-                  data?.aboutImage?.asset?.url || ""
-                }
-                alt="Danışman"
-                fill
-                sizes="400px"
-                className="object-cover"
-              />
+              {data?.aboutImage ? (
+                <SanityImage
+                  image={data.aboutImage}
+                  alt="Danışman"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground">
+                  Görsel Yok
+                </div>
+              )}
             </div>
             {/* Floating credential card */}
             <div className="absolute bottom-6 -right-4 lg:right-0 bg-white rounded-xl shadow-xl px-5 py-4 flex items-center gap-3 border border-border/30">
