@@ -3,6 +3,7 @@ import { draftMode } from "next/headers";
 import { getClient } from "@/sanity/lib/client";
 import { homePageQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
+import { urlForImage } from "@/sanity/lib/image";
 
 import { Hero } from "@/components/home/Hero";
 import { LatestListings } from "@/components/home/LatestListings";
@@ -37,8 +38,46 @@ export default async function IndexPage() {
     },
   );
 
+  // Pre-calculate Hero Image CDN URLs for Preloading (Responsive Srcset)
+  let imageSrcset = "";
+  if (data?.heroImage) {
+    const getHeroCdnUrl = (width: number) => {
+      const builder = urlForImage(data.heroImage);
+      if (!builder) return null;
+      return builder
+        .auto("format")
+        .width(width)
+        .quality(75)
+        .fit("max")
+        .url();
+    };
+
+    const src640 = getHeroCdnUrl(640);
+    const src1080 = getHeroCdnUrl(1080);
+    const src1920 = getHeroCdnUrl(1920);
+
+    imageSrcset = [
+      src640 ? `${src640} 640w` : "",
+      src1080 ? `${src1080} 1080w` : "",
+      src1920 ? `${src1920} 1920w` : "",
+    ]
+      .filter(Boolean)
+      .join(", ");
+  }
+
   return (
     <main className="flex min-h-screen flex-col w-full bg-background overflow-hidden">
+      {/* LCP Optimization: Preload Hero Image in HTML Head immediately */}
+      {data?.heroImage && imageSrcset && (
+        <link
+          rel="preload"
+          as="image"
+          imageSrcSet={imageSrcset}
+          imageSizes="100vw"
+          // @ts-ignore
+          fetchPriority="high"
+        />
+      )}
       <Hero data={data} regions={allRegions || []} />
       <LatestListings
         listings={data?.featuredListings || []}
