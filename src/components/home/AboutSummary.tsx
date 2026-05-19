@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SanityImage } from "@/components/ui/SanityImage";
-import { buttonVariants } from "@/components/ui/button";
 import { RiCheckboxCircleFill } from "react-icons/ri";
 
 const FALLBACK_POINTS = [
@@ -85,10 +84,7 @@ export function AboutSummary({ data }: { data?: any }) {
             <div className="pt-4">
               <Link
                 href="/hakkimizda"
-                className={buttonVariants({
-                  size: "lg",
-                  className: "rounded-full px-8",
-                })}
+                className="group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-semibold whitespace-nowrap transition-all outline-none select-none bg-primary text-primary-foreground hover:bg-primary/95 h-11 px-8 rounded-full active:scale-[0.98] shadow-lg shadow-primary/10"
               >
                 Hikayemizi Okuyun
               </Link>
