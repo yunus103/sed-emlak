@@ -111,10 +111,13 @@ export async function POST(request: NextRequest) {
   const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");
 
   // 6. Mail gönderimi
+  const port = Number(process.env.SMTP_PORT);
+  const secure = port === 465;
+
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT),
-    secure: false,
+    port: port,
+    secure: secure,
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   });
 

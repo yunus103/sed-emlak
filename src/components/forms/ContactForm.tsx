@@ -9,11 +9,13 @@ export function ContactForm() {
     email: "",
     subject: "Genel Bilgi",
     message: "",
+    honeypot: "", // Bot koruması (honeypot)
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -39,21 +41,74 @@ export function ContactForm() {
     if (!validate()) return;
 
     setIsSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(null);
+    setIsSuccess(false);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        if (response.status === 400 && typeof data.error === "object") {
+          // Zod validasyon hataları
+          const fieldErrors: Record<string, string> = {};
+          Object.entries(data.error).forEach(([key, value]) => {
+            if (Array.isArray(value) && value.length > 0) {
+              fieldErrors[key] = value[0];
+            }
+          });
+          setErrors(fieldErrors);
+        } else {
+          // Diğer sunucu hataları (429, 500 vb.)
+          setSubmitError(data.error || "Bir hata oluştu. Lütfen daha sonra tekrar deneyin.");
+        }
+        setIsSubmitting(false);
+        return;
+      }
+
       setIsSuccess(true);
-      setFormData({ name: "", phone: "", email: "", subject: "Genel Bilgi", message: "" });
-      // Reset success message after 5 seconds
+      setFormData({ name: "", phone: "", email: "", subject: "Genel Bilgi", message: "", honeypot: "" });
+      setErrors({});
+
+      // Başarı mesajını 5 saniye sonra gizle
       setTimeout(() => setIsSuccess(false), 5000);
-    }, 1500);
+    } catch (err) {
+      console.error("Form submission error:", err);
+      setSubmitError("Mesaj gönderilemedi. Lütfen bağlantınızı kontrol edip tekrar deneyin.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Bot koruması için gizli alan */}
+      <input
+        type="text"
+        name="honeypot"
+        style={{ display: "none" }}
+        tabIndex={-1}
+        autoComplete="off"
+        value={formData.honeypot}
+        onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
+      />
+
       {isSuccess && (
         <div className="bg-green-50 text-green-700 p-4 rounded-xl border border-green-200 text-sm">
           Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.
+        </div>
+      )}
+
+      {submitError && (
+        <div className="bg-red-50 text-red-700 p-4 rounded-xl border border-red-200 text-sm">
+          {submitError}
         </div>
       )}
 
