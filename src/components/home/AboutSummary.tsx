@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { SanityImage } from "@/components/ui/SanityImage";
 import { buttonVariants } from "@/components/ui/button";

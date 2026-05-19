@@ -21,9 +21,14 @@ import "swiper/css/pagination";
 interface ListingCardProps {
   listing: any;
   priority?: boolean;
+  enableSlider?: boolean;
 }
 
-export function ListingCard({ listing, priority = false }: ListingCardProps) {
+export function ListingCard({
+  listing,
+  priority = false,
+  enableSlider = false,
+}: ListingCardProps) {
   // En fazla 5 görsel (1 kapak + 4 galeri)
   const images = useMemo(() => {
     const allImages = [];
@@ -69,33 +74,45 @@ export function ListingCard({ listing, priority = false }: ListingCardProps) {
       {/* Slider Area */}
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-muted">
         {images.length > 0 ? (
-          <Swiper
-            modules={[Navigation, Pagination]}
-            navigation
-            pagination={{ clickable: true, dynamicBullets: true }}
-            className="w-full h-full listing-swiper"
-            loop={images.length > 1}
-            style={{
-              // @ts-ignore
-              "--swiper-navigation-color": "#000",
-              "--swiper-pagination-color": "#000",
-              "--swiper-navigation-size": "20px",
-            }}
-          >
-            {images.map((img, i) => (
-              <SwiperSlide key={i}>
-                <Link href={href} className="block w-full h-full">
-                  <SanityImage
-                    image={img}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
-                    priority={priority && i === 0}
-                  />
-                </Link>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          enableSlider ? (
+            <Swiper
+              modules={[Navigation, Pagination]}
+              navigation
+              pagination={{ clickable: true, dynamicBullets: true }}
+              className="w-full h-full listing-swiper"
+              loop={images.length > 1}
+              style={{
+                // @ts-ignore
+                "--swiper-navigation-color": "#000",
+                "--swiper-pagination-color": "#000",
+                "--swiper-navigation-size": "20px",
+              }}
+            >
+              {images.map((img, i) => (
+                <SwiperSlide key={i}>
+                  <Link href={href} className="block w-full h-full">
+                    <SanityImage
+                      image={img}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      priority={priority && i === 0}
+                    />
+                  </Link>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          ) : (
+            <Link href={href} className="block w-full h-full relative overflow-hidden">
+              <SanityImage
+                image={images[0]}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                priority={priority}
+              />
+            </Link>
+          )
         ) : (
           <Link href={href} className="flex w-full h-full items-center justify-center bg-gradient-to-br from-muted/30 to-muted/80 relative transition-transform duration-700 group-hover:scale-105">
             <div className="flex flex-col items-center gap-2 text-muted-foreground/60">

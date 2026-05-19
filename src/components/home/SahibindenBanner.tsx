@@ -1,5 +1,3 @@
-"use client";
-
 import { RiArrowRightUpLine } from "react-icons/ri";
 
 interface SahibindenBannerProps {
