@@ -60,6 +60,23 @@ export const blogPostType = defineType({
           marks: {
             annotations: [
               {
+                name: "link",
+                type: "object",
+                title: "Bağlantı (Link)",
+                fields: [
+                  {
+                    name: "href",
+                    type: "url",
+                    title: "URL / Bağlantı",
+                    validation: (Rule) =>
+                      Rule.uri({
+                        scheme: ["http", "https", "mailto", "tel"],
+                        allowRelative: true,
+                      }),
+                  },
+                ],
+              },
+              {
                 name: "textColor",
                 type: "object",
                 title: "Metin Rengi",
