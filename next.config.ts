@@ -82,6 +82,21 @@ const nextConfig: NextConfig = {
         destination: "/blog",
         permanent: true,
       },
+      {
+        source: "/agaoglu-my-city-bahcelievler-kiralik-ve-satilik-daire-ilanlari-2026",
+        destination: "/agaoglu-my-city-bahcelievler-kiralik-ve-satilik-daire-firsatlari",
+        permanent: true,
+      },
+      {
+        source: "/koza-evleri-bahcelievler-kiralik-daire",
+        destination: "/koza-evleri-bahcelievler-satilik-ve-kiralik-daire",
+        permanent: true,
+      },
+      {
+        source: "/rams-garden-kiralik-daire",
+        destination: "/rams-garden-kiralik-ve-satilik-daire",
+        permanent: true,
+      },
     ];
   },
 };
