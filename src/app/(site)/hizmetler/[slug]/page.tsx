@@ -9,9 +9,8 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd, serviceJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
 import { getIcon } from "@/lib/iconMap";
 import { RichText } from "@/components/ui/RichText";
-import { SanityImage } from "@/components/ui/SanityImage";
-import { FadeIn } from "@/components/ui/FadeIn";
 import { PageHero } from "@/components/ui/PageHero";
+import { SanityImage } from "@/components/ui/SanityImage";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -73,55 +72,47 @@ export default async function ServicePage({ params }: Props) {
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4 max-w-4xl">
           {/* Geri dön */}
-          <FadeIn direction="up">
-            <Link
-              href="/hizmetler"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-10 group"
-            >
-              <RiArrowLeftLine
-                size={16}
-                className="transition-transform group-hover:-translate-x-1"
-              />
-              Tüm Hizmetler
-            </Link>
-          </FadeIn>
+          <Link
+            href="/hizmetler"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-10 group"
+          >
+            <RiArrowLeftLine
+              size={16}
+              className="transition-transform group-hover:-translate-x-1"
+            />
+            Tüm Hizmetler
+          </Link>
 
           {/* İkon + Başlık kartı */}
-          <FadeIn direction="up" delay={0.05}>
-            <div className="flex items-center gap-4 mb-10">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                <Icon size={28} />
-              </div>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-primary mb-1">Hizmetimiz</p>
-                <h1 className="text-2xl md:text-3xl font-heading font-bold text-foreground leading-tight">
-                  {service.title}
-                </h1>
-              </div>
+          <div className="flex items-center gap-4 mb-10">
+            <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+              <Icon size={28} />
             </div>
-          </FadeIn>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary mb-1">Hizmetimiz</p>
+              <h1 className="text-2xl md:text-3xl font-heading font-bold text-foreground leading-tight">
+                {service.title}
+              </h1>
+            </div>
+          </div>
 
           {/* Ana Görsel */}
           {service.mainImage?.asset && (
-            <FadeIn delay={0.1}>
-              <div className="relative h-64 md:h-[420px] rounded-2xl overflow-hidden mb-12 shadow-lg">
-                <SanityImage
-                  image={service.mainImage}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 896px"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            </FadeIn>
+            <div className="relative h-64 md:h-[420px] rounded-2xl overflow-hidden mb-12 shadow-lg">
+              <SanityImage
+                image={service.mainImage}
+                fill
+                sizes="(max-width: 768px) 100vw, 896px"
+                className="object-cover"
+                priority
+              />
+            </div>
           )}
 
           {/* İçerik */}
-          <FadeIn delay={0.15}>
-            <div className="prose-headings:font-heading">
-              <RichText value={service.body} />
-            </div>
-          </FadeIn>
+          <div className="prose-headings:font-heading">
+            <RichText value={service.body} />
+          </div>
         </div>
       </section>
 
@@ -129,7 +120,6 @@ export default async function ServicePage({ params }: Props) {
       <section className="py-20 bg-muted/30 border-t border-border">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <FadeIn direction="up">
               <div className="bg-primary rounded-[2rem] p-10 md:p-14 text-primary-foreground relative overflow-hidden shadow-2xl">
                 {/* Dekoratif arka plan */}
                 <div className="absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -mr-36 -mt-36 blur-3xl pointer-events-none" />
@@ -164,7 +154,6 @@ export default async function ServicePage({ params }: Props) {
                   </div>
                 </div>
               </div>
-            </FadeIn>
           </div>
         </div>
       </section>

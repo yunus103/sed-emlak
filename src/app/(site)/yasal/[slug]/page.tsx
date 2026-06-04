@@ -33,7 +33,7 @@ export default async function LegalPage({ params }: Props) {
 
   return (
     <div className="container mx-auto px-4 py-16 max-w-3xl">
-      <FadeIn direction="up">
+      <FadeIn direction="up" trigger="mount">
         <h1 className="text-3xl font-bold mb-4">{page.title}</h1>
         {page._updatedAt && (
           <p className="text-sm text-muted-foreground mb-8">
@@ -41,7 +41,7 @@ export default async function LegalPage({ params }: Props) {
           </p>
         )}
       </FadeIn>
-      <FadeIn delay={0.15}>
+      <FadeIn delay={0.15} trigger="mount">
         <RichText value={page.body} />
       </FadeIn>
     </div>

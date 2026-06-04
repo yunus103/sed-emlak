@@ -12,9 +12,8 @@ import {
 import { buildMetadata } from "@/lib/seo";
 import { RichText } from "@/components/ui/RichText";
 import { SanityImage } from "@/components/ui/SanityImage";
-import { FadeIn } from "@/components/ui/FadeIn";
-import { JsonLd, articleJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
 import { formatDate } from "@/lib/utils";
+import { JsonLd, articleJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
 import Link from "next/link";
 import { Calendar, Tag, MapPin } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
@@ -99,9 +98,8 @@ export default async function BlogPostPage({ params }: Props) {
             
             {/* Sol Kolon: İçerik */}
             <main className="w-full lg:w-2/3">
-              <FadeIn direction="up">
-                {/* Kapak Görseli */}
-                {post.mainImage && (
+              {/* Kapak Görseli */}
+              {post.mainImage && (
                   <div className="relative aspect-[16/10] rounded-3xl overflow-hidden mb-10 bg-muted">
                     <SanityImage
                       image={{ ...post.mainImage, alt: post.mainImage?.alt || post.title }}
@@ -166,24 +164,19 @@ export default async function BlogPostPage({ params }: Props) {
                     ))}
                   </div>
                 )}
-              </FadeIn>
             </main>
 
             {/* Sağ Kolon: Sidebar */}
             <aside className="w-full lg:w-1/3">
               <div className="sticky top-32 space-y-12">
-                <FadeIn direction="up" delay={0.2}>
-                  <AdvisorCard advisor={{
-                    advisorName: aboutData?.advisorName,
-                    advisorTitle: aboutData?.advisorTitle,
-                    advisorBio: aboutData?.advisorBio,
-                    advisorImage: aboutData?.advisorImage
-                  }} />
-                </FadeIn>
+                <AdvisorCard advisor={{
+                  advisorName: aboutData?.advisorName,
+                  advisorTitle: aboutData?.advisorTitle,
+                  advisorBio: aboutData?.advisorBio,
+                  advisorImage: aboutData?.advisorImage
+                }} />
 
-                <FadeIn direction="up" delay={0.3}>
-                  <SidebarListings listings={sidebarListings} />
-                </FadeIn>
+                <SidebarListings listings={sidebarListings} />
               </div>
             </aside>
 
@@ -192,8 +185,7 @@ export default async function BlogPostPage({ params }: Props) {
           {/* İlgili Yazılar */}
           {relatedPosts?.length > 0 && (
             <div className="mt-32 pt-20 border-t border-border/60">
-              <FadeIn direction="up">
-                <div className="flex items-center justify-between mb-12">
+              <div className="flex items-center justify-between mb-12">
                   <h2 className="text-2xl md:text-3xl font-bold font-bankgothic uppercase tracking-tight">İlginizi Çekebilir</h2>
                   <Link href="/blog" className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary hover:underline underline-offset-8">Tüm Yazılar</Link>
                 </div>
@@ -228,8 +220,7 @@ export default async function BlogPostPage({ params }: Props) {
                     </Link>
                   ))}
                 </div>
-              </FadeIn>
-            </div>
+              </div>
           )}
         </div>
       </div>

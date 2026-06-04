@@ -39,7 +39,7 @@ export function BlogFilter({ posts, categories }: BlogFilterProps) {
 
   return (
     <>
-      <FadeIn direction="up">
+      <FadeIn direction="up" trigger="mount">
         {categories?.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-border/40">
             <Button

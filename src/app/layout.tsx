@@ -19,6 +19,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="tr" suppressHydrationWarning>
+      <head>
+        <noscript>
+          <style>{`
+            [style*="opacity: 0"], [style*="opacity:0"] {
+              opacity: 1 !important;
+              transform: none !important;
+              transition: none !important;
+            }
+          `}</style>
+        </noscript>
+      </head>
       <body className={`${inter.variable} ${playfair.variable} font-sans`}>
         {settings?.gtmId && <GoogleTagManager gtmId={settings.gtmId} />}
         {settings?.gaId && <GoogleAnalytics gaId={settings.gaId} />}

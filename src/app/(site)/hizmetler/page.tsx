@@ -57,7 +57,7 @@ export default async function ServicesPage() {
           {/* Floating card: yukarı taşma efekti — blog ve bölgeler sayfasındaki gibi */}
           <div className="-mt-8 md:-mt-12 bg-background rounded-t-[2rem] md:rounded-t-[3rem] pt-10 md:pt-14 px-4 md:px-10 shadow-xl border border-border/10 pb-14">
             {/* Başlık Bölümü */}
-            <FadeIn direction="up">
+            <FadeIn direction="up" trigger="mount">
               <div className="max-w-2xl mb-14">
                 <p className="text-primary text-xs font-bold uppercase tracking-widest mb-3">
                   {pageData?.sectionTitle || "Ne Yapıyoruz?"}
@@ -83,6 +83,7 @@ export default async function ServicesPage() {
                     key={slug || i}
                     delay={Math.min(i * 0.06, 0.4)}
                     direction="up"
+                    trigger="mount"
                   >
                     <Link
                       href={`/hizmetler/${slug}`}

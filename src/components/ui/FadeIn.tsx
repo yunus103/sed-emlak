@@ -9,6 +9,7 @@ type FadeInProps = {
   direction?: "up" | "down" | "left" | "right" | "none";
   distance?: number;
   className?: string;
+  trigger?: "mount" | "view";
 };
 
 export function FadeIn({
@@ -18,6 +19,7 @@ export function FadeIn({
   direction = "up",
   distance = 20,
   className,
+  trigger = "view",
 }: FadeInProps) {
   const directionMap = {
     up: { y: distance },
@@ -35,8 +37,9 @@ export function FadeIn({
   return (
     <motion.div
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+      animate={trigger === "mount" ? "visible" : undefined}
+      whileInView={trigger === "view" ? "visible" : undefined}
+      viewport={trigger === "view" ? { once: true } : undefined}
       transition={{ duration, delay, ease: "easeOut" }}
       variants={variants}
       className={className}
