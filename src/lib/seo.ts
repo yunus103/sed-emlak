@@ -93,7 +93,7 @@ export async function buildMetadata(params: BuildMetadataParams = {}): Promise<M
       ...(ogImageUrl && { images: [ogImageUrl] }),
     },
     verification: {
-      google: defaults?.googleSearchConsoleId || undefined,
+      google: defaults?.googleSearchConsoleId || "WdHsdgVtHaU0KItgp6ZZy4npb_3dZmK9bbM_4cnUwgM",
     },
   };
 }
