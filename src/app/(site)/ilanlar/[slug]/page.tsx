@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getClient, client } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 import { listingDetailQuery, relatedListingsQuery, defaultSeoQuery, listingsQuery, allSlugsForSitemapQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, realEstateListingJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
@@ -28,7 +28,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> | { slug: string } }): Promise<Metadata> {
   const p = await params;
-  const { listing, settings } = await getClient().fetch(
+  const { listing, settings } = await client.fetch(
     listingDetailQuery, 
     { slug: p.slug },
     { next: { tags: ["listings", `listing:${p.slug}`] } }
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ListingDetailPage({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
   const p = await params;
-  const { listing, advisor: advisorData, settings } = await getClient().fetch(
+  const { listing, advisor: advisorData, settings } = await client.fetch(
     listingDetailQuery, 
     { slug: p.slug },
     { next: { tags: ["listings", `listing:${p.slug}`] } }
@@ -58,7 +58,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
 
   // Related listings
   const relatedListings = listing.region?._id
-    ? await getClient().fetch(
+    ? await client.fetch(
         relatedListingsQuery, 
         { regionId: listing.region._id, currentId: listing._id },
         { next: { tags: ["listings"] } }

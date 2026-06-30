@@ -3,9 +3,15 @@ import { client } from "@/sanity/lib/client";
 import { allSlugsForSitemapQuery } from "@/sanity/lib/queries";
 import { getSiteUrl } from "@/lib/utils";
 
+export const revalidate = 86400; // Cache sitemap for 24 hours at the CDN level
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
-  const data = await client.fetch(allSlugsForSitemapQuery);
+  const data = await client.fetch(
+    allSlugsForSitemapQuery,
+    {},
+    { next: { tags: ["sitemap"] } }
+  );
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },

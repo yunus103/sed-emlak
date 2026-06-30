@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { RiArrowRightLine, RiPhoneLine } from "react-icons/ri";
-import { getClient } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 import { servicesPageQuery, serviceListQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
@@ -11,7 +11,7 @@ import { SanityImage } from "@/components/ui/SanityImage";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await getClient().fetch(
+  const data = await client.fetch(
     servicesPageQuery,
     {},
     { next: { tags: ["services"] } },
@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ServicesPage() {
   const [pageData, services] = await Promise.all([
-    getClient().fetch(servicesPageQuery, {}, { next: { tags: ["services"] } }),
-    getClient().fetch(serviceListQuery, {}, { next: { tags: ["services"] } }),
+    client.fetch(servicesPageQuery, {}, { next: { tags: ["services"] } }),
+    client.fetch(serviceListQuery, {}, { next: { tags: ["services"] } }),
   ]);
 
   return (

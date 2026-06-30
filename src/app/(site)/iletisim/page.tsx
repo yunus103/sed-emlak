@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getClient } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 import { contactPageQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, contactPageJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
@@ -43,7 +43,7 @@ const SahibindenIcon = ({ className }: { className?: string }) => (
 );
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await getClient().fetch(contactPageQuery);
+  const data = await client.fetch(contactPageQuery, {}, { next: { tags: ["contact"] } });
   return buildMetadata({
     title: data?.pageTitle || "İletişim",
     description: data?.pageSubtitle,
@@ -65,7 +65,7 @@ export default async function ContactPage() {
     }
   }`;
 
-  const data = await getClient().fetch(query);
+  const data = await client.fetch(query, {}, { next: { tags: ["contact", "layout"] } });
   const page = data?.page;
   const settings = data?.settings;
 

@@ -1,6 +1,5 @@
 import { Metadata } from "next";
-import { draftMode } from "next/headers";
-import { getClient } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 import { homePageQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { urlForImage } from "@/sanity/lib/image";
@@ -16,7 +15,7 @@ import { SahibindenBanner } from "@/components/home/SahibindenBanner";
 import { ContactBar } from "@/components/home/ContactBar";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await getClient().fetch(
+  const data = await client.fetch(
     homePageQuery,
     {},
     { next: { tags: ["home"] } },
@@ -28,9 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function IndexPage() {
-  const isDraft = false; // logic for draft mode if needed
-
-  const { data, allRegions } = await getClient(isDraft).fetch(
+  const { data, allRegions } = await client.fetch(
     homePageQuery,
     {},
     {

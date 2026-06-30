@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getClient } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 import { defaultSeoQuery, listingsQuery, listingsPageQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui/PageHero";
@@ -9,7 +9,7 @@ import { ListingCard } from "@/components/ui/ListingCard";
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const pageData = await getClient().fetch(
+  const pageData = await client.fetch(
     listingsPageQuery,
     {},
     { next: { tags: ["listingsPage"] } }
@@ -27,8 +27,6 @@ export default async function ListingsPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }> | { [key: string]: string | string[] | undefined };
 }) {
-  const isDraft = false; // Add draft mode logic later if needed
-  
   let params: any = {};
   if (searchParams instanceof Promise) {
     params = await searchParams;
@@ -45,19 +43,23 @@ export default async function ListingsPage({
     esyali: params.esyali === "true" ? true : params.esyali === "false" ? false : null,
   };
 
-  const listings = await getClient(isDraft).fetch(listingsQuery, filters, {
+  const listings = await client.fetch(listingsQuery, filters, {
     next: { tags: ["listings"] },
   });
 
   const titlePrefix = filters.tip === "kiralik" ? "Kiralık İlanlar" : filters.tip === "satilik" ? "Satılık İlanlar" : "Tüm İlanlar";
-  const pageData = await getClient(isDraft).fetch(
+  const pageData = await client.fetch(
     listingsPageQuery,
     {},
     { next: { tags: ["listingsPage"] } }
   );
   const bgImage = pageData?.mainImage || undefined;
 
-  const regions = await getClient(isDraft).fetch(`*[_type == "region"] | order(title asc) { _id, title, slug }`);
+  const regions = await client.fetch(
+    `*[_type == "region"] | order(title asc) { _id, title, slug }`,
+    {},
+    { next: { tags: ["region"] } }
+  );
 
   return (
     <main className="flex min-h-screen flex-col w-full bg-background">

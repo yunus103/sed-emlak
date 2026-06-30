@@ -14,6 +14,14 @@ const ipStore = new Map<string, { count: number; resetAt: number }>();
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+
+  // Clean up expired entries inline to prevent memory leaks in serverless env
+  for (const [storedIp, entry] of ipStore.entries()) {
+    if (now > entry.resetAt) {
+      ipStore.delete(storedIp);
+    }
+  }
+
   const entry = ipStore.get(ip);
 
   if (!entry || now > entry.resetAt) {
@@ -29,15 +37,6 @@ function isRateLimited(ip: string): boolean {
   entry.count += 1;
   return false;
 }
-
-// Bellek sızıntısını önlemek için periyodik temizlik
-// (Instance warm olduğu sürece çalışır, serverless'ta zararsız)
-setInterval(() => {
-  const now = Date.now();
-  for (const [ip, entry] of ipStore.entries()) {
-    if (now > entry.resetAt) ipStore.delete(ip);
-  }
-}, RATE_LIMIT_WINDOW_MS);
 
 // ---------------------------------------------------------------------------
 // XSS Koruması — HTML Escape

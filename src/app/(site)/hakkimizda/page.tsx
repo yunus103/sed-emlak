@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getClient } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 import { aboutPageQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, aboutPageJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
@@ -10,7 +10,7 @@ import { RiFocus3Line, RiEyeLine } from "react-icons/ri";
 import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await getClient().fetch(aboutPageQuery);
+  const data = await client.fetch(aboutPageQuery, {}, { next: { tags: ["about"] } });
   return buildMetadata({
     title: data?.pageTitle || "Hakkımızda",
     description: data?.pageSubtitle || data?.advisorBio,
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const data = await getClient().fetch(aboutPageQuery);
+  const data = await client.fetch(aboutPageQuery, {}, { next: { tags: ["about"] } });
 
   const bgImage = data?.mainImage || undefined;
 

@@ -1,9 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { draftMode } from "next/headers";
 import Link from "next/link";
 import { RiArrowRightLine, RiPhoneLine, RiWhatsappLine, RiArrowLeftLine } from "react-icons/ri";
-import { getClient, client } from "@/sanity/lib/client";
+import { client } from "@/sanity/lib/client";
 import { serviceBySlugQuery, serviceListQuery, servicesPageQuery, defaultSeoQuery } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, serviceJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
@@ -21,7 +20,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const service = await getClient().fetch(serviceBySlugQuery, { slug }, { next: { tags: ["services"] } });
+  const service = await client.fetch(serviceBySlugQuery, { slug }, { next: { tags: ["services"] } });
   if (!service) return {};
   return buildMetadata({
     title: service.title,
@@ -33,11 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
-  const isDraft = (await draftMode()).isEnabled;
 
   const [service, pageData, siteSettings] = await Promise.all([
-    getClient(isDraft).fetch(serviceBySlugQuery, { slug }, { next: { tags: ["services"] } }),
-    getClient().fetch(servicesPageQuery, {}, { next: { tags: ["services"] } }),
+    client.fetch(serviceBySlugQuery, { slug }, { next: { tags: ["services"] } }),
+    client.fetch(servicesPageQuery, {}, { next: { tags: ["services"] } }),
     client.fetch(defaultSeoQuery, {}, { next: { tags: ["layout"] } }),
   ]);
 

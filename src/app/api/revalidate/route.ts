@@ -55,6 +55,9 @@ export async function POST(req: Request) {
     };
 
     const tags = tagMap[_type] || ["all"];
+    
+    // Always revalidate sitemap when any content changes
+    tags.push("sitemap");
 
     tags.forEach((tag) => {
       // Revalidate target tags using the user's exact parameters that worked previously
