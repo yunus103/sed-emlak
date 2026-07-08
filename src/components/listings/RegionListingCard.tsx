@@ -22,7 +22,7 @@ interface RegionListingCardProps {
 
 const STATUS_CONFIG: Record<string, { label: string; classes: string }> = {
   satilik:   { label: "Satılık",   classes: "bg-primary/10 text-primary" },
-  kiralik:   { label: "Kiralık",   classes: "bg-amber-500/10 text-amber-700 dark:text-amber-400" },
+  kiralik:   { label: "Kiralık",   classes: "bg-amber-500/10 text-amber-700" },
   satildi:   { label: "Satıldı",   classes: "bg-muted text-muted-foreground" },
   kiralandi: { label: "Kiralandı", classes: "bg-muted text-muted-foreground" },
 };
