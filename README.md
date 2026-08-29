@@ -1,135 +1,126 @@
-# Next.js + Sanity Kurumsal Site Boilerplate
+<div align="right">
+  <img src="https://img.shields.io/badge/English_EN-2563EB?style=for-the-badge" alt="English" />
+  <a href="./README.tr.md">
+    <img src="https://img.shields.io/badge/Türkçe_TR-374151?style=for-the-badge" alt="Türkçe" />
+  </a>
+</div>
 
-Modern ajanslar için hazır, production-grade Next.js 15 + Sanity v3 boilerplate.
+# SED Emlak — Enterprise Real Estate & Regional Hub Platform
 
-## Tech Stack
+A production-grade, SEO-centric real estate platform developed for **SED Emlak**, an established real estate agency serving Istanbul (Güngören, Merter, and surrounding districts) since 2003. 
 
-| Teknoloji | Versiyon | Açıklama |
-|-----------|----------|----------|
-| Next.js | 15+ | App Router, TypeScript |
-| Tailwind CSS | v4 | `@plugin` tabanlı konfigürasyon |
-| shadcn/ui | v4 | `@base-ui/react` tabanlı |
-| Sanity | v3 | Headless CMS |
-| Framer Motion | latest | Animasyonlar |
-| react-icons | latest | SVG ikon kütüphanesi |
-| next-themes | latest | Dark/Light mod |
-| Nodemailer | latest | İletişim formu e-postası |
-| Zod + @t3-oss/env-nextjs | latest | Type-safe env validasyonu |
+Built with **Next.js (App Router)** and **Sanity Headless CMS**, the platform delivers blazing-fast performance, sub-second page transitions, dynamic multi-parameter property filtering, district-based regional hubs, and on-demand ISR (Incremental Static Regeneration).
 
 ---
 
-## Hızlı Başlangıç
+## Architecture & Technology Stack
 
-```bash
-# 1. Repoyu klonla
-git clone https://github.com/kullanici/proje-adi.git
-cd proje-adi
-
-# 2. Bağımlılıkları yükle
-npm install
-
-# 3. .env.local içindeki placeholder değerleri gerçek değerlerle doldur
-# (Aşağıdaki "Zorunlu Kurulum Adımları" bölümüne bak)
-
-# 4. Geliştirme sunucusunu başlat
-npm run dev
-```
-
-Tarayıcıda:
-- Site: `http://localhost:3000`
-- Sanity Studio: `http://localhost:3000/studio`
+| Layer | Technology | Details / Purpose |
+|---|---|---|
+| **Framework** | Next.js 15+ (React 19) | App Router, Server Components (RSC), Dynamic Static Params |
+| **Content Management** | Sanity v3 (Embedded Studio) | Headless CMS, custom schema definitions, singletons, GROQ queries |
+| **Styling & Design** | Tailwind CSS v4 & shadcn/ui | Modern utility-first styling, `@base-ui/react` primitives, Lucide / Remix Icons |
+| **Animation & Motion** | Framer Motion & Swiper | Staggered fade-ins, animated metric counters, interactive listing galleries |
+| **Data Validation & Env** | Zod & `@t3-oss/env-nextjs` | Type-safe environment schemas and server/client contract enforcement |
+| **Caching & ISR** | Next.js On-Demand Tag Revalidation | Cryptographically verified Sanity webhook listeners triggering granular cache invalidations |
+| **SEO & Structured Data** | JSON-LD & Next.js Metadata API | Dynamic Rich Snippets (`RealEstateListing`, `LocalBusiness`, `Article`, `Breadcrumbs`) |
+| **Communications** | Nodemailer & Direct WhatsApp API | Automated lead capture, transactional SMTP delivery, direct consultant messaging |
 
 ---
 
-## Zorunlu Kurulum Adımları
+## Key Modules & Functional Capabilities
 
-### 1. Sanity Projesi Oluştur
+- **Dynamic Property Engine (`/ilanlar`, `/ilanlar/[slug]`):**
+  - Instant URL-driven multi-criteria filtering (status: For Sale/For Rent, property type, district, price ranges, net/gross m², room configuration).
+  - High-resolution image galleries with Lightbox, property spec matrices, Google Maps integration, and sticky agent contact widgets.
+  - Preserved sold/leased status archiving to maintain SEO indexing authority.
 
-1. [sanity.io/manage](https://sanity.io/manage) adresine git
-2. "New Project" → proje adını gir
-3. Proje ID'yi kopyala → `.env.local` içinde `NEXT_PUBLIC_SANITY_PROJECT_ID` değerini güncelle
+- **Regional Hubs & District Landing Pages (`/bolgeler`, `/bolgeler/[ilce]`):**
+  - Dedicated location pages featuring market descriptions, localized statistics (active listings, price averages), dynamic district listings, and contextual blog articles.
+  - Automated cross-linking between adjacent districts for internal SEO link equity.
 
-### 2. Sanity API Token Al
+- **Embedded Headless CMS (`/studio`):**
+  - Native embedded Sanity Studio with custom document schemas, singletons (Site Settings, Navigation, Landing Pages), and localized Turkish editorial interface.
+  - Secure Draft Mode preview mechanism with signed authentication tokens.
 
-1. Sanity Dashboard → proje → **API** sekmesi
-2. **Tokens** → **Add API Token**
-3. İsim: `Read Token`, Yetki: **Editor**
-4. Token'ı kopyala → `.env.local` içinde `SANITY_API_READ_TOKEN` değerini güncelle
+- **Integrated Content Strategy (`/blog`, `/[slug]`):**
+  - Rich text article renderer (`@portabletext/react`) with custom typography formatting, author profiles, related region tags, and relevant property sidebars.
 
-### 3. Sanity Webhook Kur (ISR için)
-
-1. Sanity Dashboard → proje → **API** → **Webhooks**
-2. **Add Webhook**:
-   - URL: `https://siteadi.com/api/revalidate`
-   - HTTP Method: `POST`
-   - Trigger on: **Create, Update, Delete**
-   - Secret: Sanity Dashboard'daki Secret alanına `.env.local`'daki `SANITY_WEBHOOK_SECRET` değerini girin. (Header olarak değil, direkt dashboard'daki Secret kutusuna)
-3. `.env.local` içinde `SANITY_WEBHOOK_SECRET` değerini güncelleyin. Uygulama `@sanity/webhook` paketi ile imzayı otomatik doğrular.
-
-### 4. Draft Mode Kurulumu
-
-`SANITY_PREVIEW_SECRET` değerini rastgele bir şifre ile güncelle:
-
-```bash
-# Güvenli bir şifre üretmek için (opsiyonel)
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
-
-Draft mode'u aktifleştirmek için: `/api/draft/enable?secret=SECRET&redirect=/`
-
-### 5. Gmail SMTP Kurulumu (İletişim Formu)
-
-1. Google Hesabı → **Güvenlik** → **2 Adımlı Doğrulama** → etkinleştir
-2. **Uygulama Şifreleri** → Uygulama: Mail → Şifreyi kopyala
-3. `.env.local` içinde `SMTP_USER` ve `SMTP_PASS` değerlerini güncelle
+- **Lead Generation & Contact Flow (`/iletisim`):**
+  - Multi-office locator (Headquarters & Branch suites), asynchronous contact forms with SMTP notification routing, and dynamic WhatsApp CTA actions.
 
 ---
 
-## Yeni Projede Yapılacaklar Checklist
+## Routing & SEO Infrastructure
 
-- [ ] `package.json` içinde `"name"` alanını güncelle
-- [ ] `.env.local` içindeki tüm `your-*` placeholder değerlerini gerçek değerlerle değiştir
-- [ ] `src/app/layout.tsx` içindeki `"Site Adı"` metnini güncelle
-- [ ] `src/app/globals.css` içindeki `:root` ve `.dark` bloklarından marka renklerini güncelle
-- [ ] Sanity Studio'yu aç (`/studio`), **Site Ayarları** (Logo, Favicon) ve **Navigasyon** dokümanlarını doldur
-- [ ] Vercel'e deploy et, tüm `.env.local` env değişkenlerini Vercel paneline ekle
-- [ ] Sanity Dashboard → Webhooks: `https://siteadi.com/api/revalidate` ekle
+### URL Architecture & Legacy 301 Preservation
+The platform features an optimized route topology coupled with permanent 301 redirects configured in `next.config.ts` to seamlessly transition legacy URLs and retain pre-existing search engine ranking equity:
+- Dynamic Property Routes: `/ilanlar/[slug]`
+- Regional SEO Hubs: `/bolgeler/[ilce]`
+- Root-level Content Slugs: `/[slug]` (with fallback handling and canonical path resolution)
+- Legacy Redirects: `/category/*` ➔ `/blog`, `/properties/*` ➔ `/ilanlar`, `/ilce/*` ➔ `/bolgeler/*`, `/contact` ➔ `/iletisim`
+
+### Caching & Webhook-Driven ISR
+Content changes in Sanity trigger a secure webhook (`/api/revalidate`) verified via HMAC SHA256 signatures. The handler invalidates precise cache tags (`revalidateTag`):
+- `layout`: Global site navigation, header, footer, contact metadata
+- `listings` / `listing:[slug]`: Property portfolios and individual listing details
+- `region` / `region:[slug]`: District statistics and regional inventories
+- `blog` / `services` / `about` / `contact` / `sitemap`: Sectional caches
+
+### Structured Data (JSON-LD) Standards
+Every route injects Schema.org compliant structured data:
+- `RealEstateListing`: Detailed property metadata, pricing, currency, availability, and geo-coordinates.
+- `RealEstateAgent` / `LocalBusiness`: Geocoded office addresses, opening hours, contact endpoints.
+- `Article` & `BlogPosting`: Authorship, publishing dates, high-resolution OpenGraph previews.
+- `BreadcrumbList`: Structured navigation hierarchies for Google Search snippets.
+- `Service` & `ContactPage`: Local business service definitions and contact channels.
 
 ---
 
-## Proje Yapısı
+## Project Structure
 
 ```
 src/
 ├── app/
-│   ├── (site)/           # Kullanıcıya görünen tüm sayfalar
-│   │   ├── page.tsx      # Ana sayfa
-│   │   ├── blog/         # Blog listesi + detay
-│   │   ├── hizmetler/    # Hizmet detay sayfaları
-│   │   ├── projeler/     # Proje detay sayfaları
-│   │   ├── iletisim/     # İletişim sayfası
-│   │   └── yasal/        # Yasal sayfalar
-│   ├── api/              # API route'ları
-│   │   ├── revalidate/   # ISR webhook
-│   │   ├── draft/        # Draft mode enable/disable
-│   │   └── contact/      # İletişim formu
-│   ├── studio/           # Sanity Studio (embedded)
-│   ├── layout.tsx        # Root layout
-│   ├── not-found.tsx     # 404 sayfası
-│   ├── sitemap.ts        # Dinamik sitemap
-│   └── robots.ts         # robots.txt
+│   ├── (site)/                  # Public web application routes
+│   │   ├── [slug]/              # Dynamic blog / custom slug renderer
+│   │   ├── blog/                # Blog directory & category filtering
+│   │   ├── bolgeler/            # District hub & [ilce] landing pages
+│   │   ├── hakkimizda/          # Company history & advisor profile
+│   │   ├── hizmetler/           # Service catalog & [slug] details
+│   │   ├── ilanlar/             # Property search engine & [slug] details
+│   │   ├── iletisim/            # Contact information & multi-office map
+│   │   └── yasal/               # Legal & compliance pages
+│   ├── api/
+│   │   ├── contact/             # SMTP transactional email endpoint
+│   │   └── revalidate/          # Webhook-driven ISR cache invalidation
+│   ├── studio/                  # Embedded Sanity Studio CMS
+│   ├── sitemap.ts               # Dynamic CDN-cached XML sitemap
+│   └── robots.ts                # Search engine crawler directives
 ├── components/
-│   ├── forms/            # ContactForm
-│   ├── layout/           # Header, Footer, ThemeProvider, vb.
-│   ├── seo/              # JsonLd
-│   └── ui/               # SanityImage, RichText, FadeIn, AnimateGroup + shadcn
+│   ├── blog/                    # Advisor cards, category filters, listing sidebars
+│   ├── forms/                   # Validated contact form components
+│   ├── home/                    # Hero, QuickSearch, FeaturedListings, Stats
+│   ├── layout/                  # Navigation Header, Footer, WhatsApp CTA
+│   ├── listings/                # ListingGallery, ListingsFilter, RegionListingCard
+│   ├── seo/                     # JSON-LD Schema generators
+│   └── ui/                      # SanityImage, RichText, Lightbox, shadcn primitives
 ├── lib/
-│   ├── env.ts            # Type-safe env validasyonu
-│   ├── seo.ts            # buildMetadata()
-│   └── utils.ts          # cn(), formatDate()
+│   ├── env.ts                   # Type-safe Zod environment validation
+│   ├── seo.ts                   # Metadata builder & OpenGraph generator
+│   └── utils.ts                 # Utility functions & formatting helpers
 └── sanity/
-    ├── lib/              # client.ts, image.ts, queries.ts
-    ├── plugins/          # singletonPlugin
-    ├── schemaTypes/      # Tüm Sanity şemaları
-    └── structure.ts      # Studio sol panel yapısı
+    ├── lib/                     # Sanity Client, image builders, GROQ queries
+    ├── plugins/                 # Singleton structure plugins
+    ├── schemaTypes/             # Document, singleton, and object schemas
+    └── structure.ts             # Custom Sanity Studio desk structure
 ```
+
+---
+
+## Security & Engineering Standards
+
+- **Strict Environment Validation:** All critical credentials (Sanity API tokens, SMTP credentials, webhook secrets, base URLs) are strictly typed and parsed at build/runtime via Zod.
+- **Cryptographic Webhook Verification:** The ISR revalidation endpoint rejects any unauthorized requests using `@sanity/webhook` signature validation.
+- **Image Optimization & LQIP:** Automatic WebP/AVIF transformations via Sanity CDN, blur-up Low Quality Image Placeholders (LQIP), and responsive image sizing (`next/image`).
+- **Clean Architectural Isolation:** Separation of concerns between UI components, GROQ query definitions, schema declarations, and SEO metadata factories.
