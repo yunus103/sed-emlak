@@ -170,6 +170,12 @@ export const blogListQuery = groq`*[_type == "blogPost"] | order(publishedAt des
   mainImage { asset->{ _id, url, metadata { lqip, dimensions } }, alt, hotspot, crop }
 }`;
 
+// Tags are free-form strings on posts; grouping by slug happens in src/lib/tags.ts
+export const blogTaggedPostsQuery = groq`*[_type == "blogPost" && defined(slug.current) && count(seoTags) > 0] | order(publishedAt desc) {
+  _id, title, slug, excerpt, publishedAt, _updatedAt, seoTags, category->{title, slug},
+  mainImage { asset->{ _id, url, metadata { lqip, dimensions } }, alt, hotspot, crop }
+}`;
+
 export const blogPostBySlugQuery = groq`*[_type == "blogPost" && slug.current == $slug][0] {
   _id, title, slug, publishedAt, _updatedAt, excerpt, category->{_id, title, slug}, seoTags,
   regions[]->{title, "slug": slug.current},
@@ -295,7 +301,6 @@ export const allSlugsForSitemapQuery = groq`{
   "blogPosts": *[_type == "blogPost" && defined(slug.current) && publishedAt <= now()] { "slug": slug.current, _updatedAt },
   "blogCategories": *[_type == "blogCategory" && defined(slug.current)] { "slug": slug.current, _updatedAt },
   "services": *[_type == "service" && defined(slug.current)] { "slug": slug.current, _updatedAt },
-  "projects": *[_type == "project" && defined(slug.current)] { "slug": slug.current, _updatedAt },
   "listings": *[_type == "listing" && defined(slug.current)] { "slug": slug.current, _updatedAt },
   "legalPages": *[_type == "legalPage" && defined(slug.current)] { "slug": slug.current, _updatedAt },
   "regions": *[_type == "region" && defined(slug.current)] { "slug": slug.current, _updatedAt }

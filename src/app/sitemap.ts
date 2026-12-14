@@ -1,17 +1,27 @@
 import { MetadataRoute } from "next";
 import { client } from "@/sanity/lib/client";
-import { allSlugsForSitemapQuery } from "@/sanity/lib/queries";
+import { allSlugsForSitemapQuery, blogTaggedPostsQuery } from "@/sanity/lib/queries";
+import { groupPostsByTag, MIN_POSTS_TO_INDEX_TAG } from "@/lib/tags";
 import { getSiteUrl } from "@/lib/utils";
 
 export const revalidate = 86400; // Cache sitemap for 24 hours at the CDN level
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
-  const data = await client.fetch(
-    allSlugsForSitemapQuery,
-    {},
-    { next: { tags: ["sitemap"] } }
-  );
+  const [data, taggedPosts] = await Promise.all([
+    client.fetch(allSlugsForSitemapQuery, {}, { next: { tags: ["sitemap"] } }),
+    client.fetch(blogTaggedPostsQuery, {}, { next: { tags: ["sitemap"] } }),
+  ]);
+
+  // Only indexable tag pages belong in the sitemap (see MIN_POSTS_TO_INDEX_TAG)
+  const tagRoutes: MetadataRoute.Sitemap = [...groupPostsByTag(taggedPosts || []).values()]
+    .filter((g) => g.posts.length >= MIN_POSTS_TO_INDEX_TAG)
+    .map((g) => ({
+      url: `${base}/etiket/${g.slug}`,
+      lastModified: new Date(Math.max(...g.posts.map((p: any) => new Date(p._updatedAt).getTime()))),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    }));
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
@@ -58,15 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })) || []),
-
-    // Projeler sitemap'te tutulabilir ama priority düşük
-    ...(data?.projects?.map((p: any) => ({
-      url: `${base}/projeler/${p.slug}`,
-      lastModified: new Date(p._updatedAt),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })) || []),
   ];
 
-  return [...staticRoutes, ...dynamicRoutes];
+  return [...staticRoutes, ...dynamicRoutes, ...tagRoutes];
 }

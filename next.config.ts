@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
         destination: "/blog",
         permanent: true,
       },
+      // Old WordPress tag archives -> new tag pages
+      {
+        source: "/tag/:slug",
+        destination: "/etiket/:slug",
+        permanent: true,
+      },
       // 2. Eski Hizmetlerimiz Yapısı -> Yeni Hizmetler Yapısı
       {
         source: "/hizmetlerimiz/:slug*",

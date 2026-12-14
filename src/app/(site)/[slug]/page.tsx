@@ -12,6 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 import { RichText } from "@/components/ui/RichText";
 import { SanityImage } from "@/components/ui/SanityImage";
 import { formatDate } from "@/lib/utils";
+import { tagSlug } from "@/lib/tags";
 import { JsonLd, articleJsonLd, breadcrumbListJsonLd } from "@/components/seo/JsonLd";
 import Link from "next/link";
 import { Calendar, Tag, MapPin } from "lucide-react";
@@ -155,10 +156,14 @@ export default async function BlogPostPage({ params }: Props) {
                 {/* Tags */}
                 {post.seoTags?.length > 0 && (
                   <div className="mt-10 flex flex-wrap gap-2">
-                    {post.seoTags.map((tag: string) => (
-                      <span key={tag} className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-muted/50 border border-border/30 px-3 py-1.5 rounded-lg">
+                    {post.seoTags.filter((tag: string) => tagSlug(tag)).map((tag: string) => (
+                      <Link
+                        key={tag}
+                        href={`/etiket/${tagSlug(tag)}`}
+                        className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground bg-muted/50 border border-border/30 px-3 py-1.5 rounded-lg hover:border-primary hover:text-primary transition-all"
+                      >
                         #{tag}
-                      </span>
+                      </Link>
                     ))}
                   </div>
                 )}
